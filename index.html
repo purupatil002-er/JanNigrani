@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>JANWATCH — Your Area. Your Voice. Your Accountability.</title>
+<meta name="description" content="JANWATCH demo — citizen-powered public accountability platform (standalone static demo)." />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#/">
+    <span class="brand-badge">🏛️</span>
+    <span class="brand-text">JAN<b>WATCH</b><small>Your Area. Your Voice. Your Accountability.</small></span>
+  </a>
+  <nav id="nav" class="nav"></nav>
+  <div id="nav-user" class="nav-user"></div>
+  <button id="menu-btn" class="menu-btn" aria-label="Menu">☰</button>
+</header>
+<main id="app" class="app"></main>
+<footer class="footer">
+  <div>
+    <p class="f-brand">JAN<b>WATCH</b></p>
+    <p class="f-tag">Your Area. Your Voice. Your Accountability.</p>
+  </div>
+  <p class="f-note">Standalone static demo with sample data. Reports are public; reporter identities are always protected. Performance reports present factual records only and do not endorse any political party or candidate.</p>
+  <p class="f-copy">© <span id="year"></span> JANWATCH · Civic Tech Initiative</p>
+</footer>
+<div id="toast" class="toast hidden"></div>
+<script src="app.js"></script>
+</body>
+</html>
