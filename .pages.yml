@@ -1,0 +1,38 @@
+# ============================================================================
+# JANWATCH — GitLab Pages deployment configuration (.pages.yml)
+# ----------------------------------------------------------------------------
+# Publishes the dependency-free static version of the JANWATCH website
+# (public/standalone/) to GitLab Pages on every push to the default branch.
+#
+# How to enable:
+#   1. Push this repository to GitLab.
+#   2. In GitLab: Settings → Pages → enable Pages (or just push — the
+#      `pages:` job below creates the deployment automatically).
+#   3. After the pipeline finishes, the site is live at:
+#         https://<namespace>.gitlab.io/<project>
+#   4. Optional custom domain: Settings → Pages → New Domain (add the DNS
+#      CNAME/ALIAS record, then enable "Let's Encrypt" for free HTTPS).
+#
+# The full-stack Next.js + PostgreSQL application (site root) is NOT static —
+# deploy it separately on a Node host (see PAGES_DEPLOY.md).
+# ============================================================================
+
+pages:
+  stage: deploy
+  image: alpine:3.20
+  script:
+    # GitLab Pages serves the `public/` artifact directory as a static site.
+    - rm -rf public_pages_tmp && mkdir -p public_pages_tmp
+    - cp public/standalone/index.html public/standalone/styles.css public/standalone/app.js public_pages_tmp/
+    - cp public/standalone/single-file.html public_pages_tmp/single-file.html
+    - cp public/standalone/_redirects public/standalone/_headers public_pages_tmp/ 2>/dev/null || true
+    - rm -rf public && mv public_pages_tmp public
+    - echo "JANWATCH static site deployed:" && ls -la public
+  artifacts:
+    paths:
+      - public
+  rules:
+    # Deploy only from the default branch (main/master).
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+  # Optional: cache nothing between runs; static site only.
+  cache: []
